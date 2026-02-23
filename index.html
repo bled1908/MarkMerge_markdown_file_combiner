@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MarkMerge — Markdown File Combiner</title>
+    <meta name="description"
+        content="Combine multiple Markdown files into one instantly. Fast, private, and works fully offline — no server needed." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ── App Shell ────────────────────────────────────────── -->
+    <div class="app-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo" aria-hidden="true">⟨M⟩</div>
+            <div class="header-text">
+                <h1>MarkMerge</h1>
+                <p>Combine multiple Markdown files into one — instantly, privately, offline.</p>
+            </div>
+        </header>
+
+        <!-- Main Grid: Left (upload) | Right (preview) -->
+        <main class="main-grid">
+
+            <!-- ── LEFT: Upload & Controls ─────────────────────── -->
+            <section aria-label="File management">
+
+                <!-- Drop Zone Card -->
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header">
+                        <span class="card-title">Upload Files</span>
+                        <span class="badge">.md / .markdown</span>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div id="drop-zone" class="drop-zone" role="button" tabindex="0"
+                        aria-label="Drop Markdown files here or click to browse">
+                        <input id="file-input" type="file" multiple accept=".md,.markdown"
+                            aria-label="Browse for Markdown files" />
+                        <span class="drop-icon" aria-hidden="true">📂</span>
+                        <p><strong>Drop files here</strong> or click to browse</p>
+                        <small>Supports .md and .markdown files &mdash; multiple at once</small>
+                    </div>
+
+                    <!-- Separator Option -->
+                    <div class="options-row">
+                        <label for="separator">Separator between files:</label>
+                        <select id="separator" class="styled-select" aria-label="Choose how files are separated">
+                            <option value="blank">Blank line</option>
+                            <option value="hr">Horizontal rule (---)</option>
+                            <option value="h2">Heading divider (## ──────────)</option>
+                            <option value="none">None (direct join)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- File List Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">File Order</span>
+                        <span class="badge" id="stat-files" aria-live="polite">0</span>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-row" aria-label="File statistics">
+                        <span class="stat">Characters: <strong id="stat-chars" aria-live="polite">0</strong></span>
+                        <span class="stat">Lines: <strong id="stat-lines" aria-live="polite">0</strong></span>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div id="file-list-empty" class="file-list-wrap">
+                        <div class="file-list-empty">
+                            <span aria-hidden="true">📋</span>
+                            Upload files above — drag the cards below to reorder them.
+                        </div>
+                    </div>
+
+                    <!-- List -->
+                    <div class="file-list-wrap">
+                        <ul id="file-list" aria-label="Uploaded files, drag to reorder"></ul>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="action-row">
+                        <button id="btn-download" class="btn btn-primary" disabled
+                            aria-label="Download combined markdown file">
+                            ⬇ Download .md
+                        </button>
+                        <button id="btn-copy" class="btn btn-secondary" disabled
+                            aria-label="Copy combined content to clipboard">
+                            ⎘ Copy
+                        </button>
+                        <button id="btn-clear" class="btn btn-clear" disabled aria-label="Remove all uploaded files">
+                            ✕ Clear
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ── RIGHT: Live Preview ─────────────────────────── -->
+            <section class="card preview-panel" aria-label="Live preview">
+                <div class="card-header">
+                    <span class="card-title">Live Preview</span>
+                    <div class="preview-header-extras">
+                        <span id="line-count" class="line-count" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <!-- Empty state -->
+                <div id="preview-empty" class="preview-body">
+                    <div class="preview-empty">
+                        <span aria-hidden="true">👀</span>
+                        Your combined output will appear here as you upload files.
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div id="preview-wrap" class="preview-body" style="display:none;" aria-live="polite">
+                    <pre id="preview-content" aria-label="Combined markdown preview"></pre>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
